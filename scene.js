@@ -211,12 +211,13 @@ window.addEventListener('touchmove', (e) => {
 }, { passive: true });
 
 /* ---------- gyro ---------- */
-const gyro = { x: 0, y: 0, active: false };
+const gyro = { x: 0, y: 0, active: false, listening: false };
 
 function onOrientation(e) {
   if (e.gamma == null || e.beta == null) return;
-  gyro.x = Math.max(-1, Math.min(1, e.gamma / 35));
-  gyro.y = Math.max(-1, Math.min(1, (e.beta - 45) / 35));
+  // portrait hold: gamma is left/right, beta is the forward/back lean
+  gyro.x = Math.max(-1, Math.min(1, e.gamma / 30));
+  gyro.y = Math.max(-1, Math.min(1, (e.beta - 55) / 40));
   if (!gyro.active) {
     gyro.active = true;
     if (tiltEl) tiltEl.textContent = 'GYRO';
@@ -224,36 +225,61 @@ function onOrientation(e) {
 }
 
 function startGyro() {
+  if (gyro.listening) return;
+  gyro.listening = true;
   window.addEventListener('deviceorientation', onOrientation, { passive: true });
 }
 
-if (typeof DeviceOrientationEvent !== 'undefined') {
+let gyroAsked = false;
+
+// iOS (and some Android builds) only hand over orientation data after a tap.
+// The HUD is hidden on phones, so we ask on the first touch anywhere instead.
+function askGyro() {
+  if (gyroAsked) return;
+  gyroAsked = true;
+
+  if (typeof DeviceOrientationEvent === 'undefined') return;
+
   if (typeof DeviceOrientationEvent.requestPermission === 'function') {
-    // iOS: needs a tap first
-    if (tiltEl) {
-      tiltEl.textContent = 'ENABLE TILT';
-      tiltEl.style.cursor = 'pointer';
-      tiltEl.style.pointerEvents = 'auto';
-      tiltEl.addEventListener('click', () => {
-        DeviceOrientationEvent.requestPermission()
-          .then((state) => {
-            if (state === 'granted') startGyro();
-            else tiltEl.textContent = 'POINTER';
-          })
-          .catch(() => { tiltEl.textContent = 'POINTER'; });
-      });
-    }
-  } else {
-    startGyro();
+    // iOS: the prompt only shows inside a gesture, and the events only start
+    // arriving once it is granted. Attaching the listener early is harmless.
+    if (tiltEl) tiltEl.textContent = 'ENABLE TILT';
+    Promise.resolve()
+      .then(() => DeviceOrientationEvent.requestPermission())
+      .then((state) => {
+        if (state === 'granted') startGyro();
+      })
+      .catch(() => {});
   }
+
+  startGyro();
 }
 
-/* ---------- accent changes ---------- */
-window.addEventListener('accentchange', (e) => {
-  const hex = (e.detail && e.detail.hex) || readAccent();
+window.addEventListener('pointerdown', askGyro, { passive: true });
+window.addEventListener('touchstart', askGyro, { passive: true });
+
+if (tiltEl) {
+  tiltEl.style.pointerEvents = 'auto';
+  tiltEl.addEventListener('click', askGyro);
+}
+
+askGyro();
+
+/* ---------- accent ---------- */
+// Read the live CSS variable instead of trusting the event payload: app.js
+// restores the saved accent on load, and that happens after this module runs.
+function syncAccent() {
+  const hex = readAccent();
   uniforms.uColor.value.set(hex);
   cubeMat.color.set(hex);
+}
+
+window.addEventListener('accentchange', syncAccent);
+new MutationObserver(syncAccent).observe(root, {
+  attributes: true,
+  attributeFilter: ['data-accent'],
 });
+syncAccent();
 
 /* ---------- overdrive (konami): longer trails + a ripple ---------- */
 window.addEventListener('overdrive', (e) => {
@@ -330,8 +356,8 @@ function frame(now) {
   pointer.x += (pointerTarget.x - pointer.x) * 0.06;
   pointer.y += (pointerTarget.y - pointer.y) * 0.06;
 
-  const camX = (hasPointer ? pointer.x * 11 : 0) + gyro.x * 9;
-  const camY = baseY - (hasPointer ? pointer.y * 6 : 0) - gyro.y * 5;
+  const camX = (hasPointer ? pointer.x * 11 : 0) + gyro.x * 17;
+  const camY = baseY - (hasPointer ? pointer.y * 6 : 0) - gyro.y * 9;
 
   camera.position.x += (camX - camera.position.x) * 0.05;
   camera.position.y += (camY - camera.position.y) * 0.05;
@@ -357,6 +383,7 @@ function frame(now) {
   }
 
   field.rotation.y = Math.sin(time * 0.05) * 0.05;
+  field.rotation.z = -gyro.x * 0.06;
 
   composer.render();
 
@@ -377,9 +404,12 @@ if (reduceMotion) {
   if (metaEl) metaEl.textContent = 'three.js r160 · ' + COUNT.toLocaleString('en-IN') + ' points · motion paused (reduced motion)';
 } else {
   rafId = requestAnimationFrame(frame);
-  if (metaEl) metaEl.textContent = 'three.js r160 · ' + COUNT.toLocaleString('en-IN') + ' points · ' + CUBES + ' cubes · 0 gradients';
+  if (metaEl) metaEl.textContent = 'three.js r160 · ' + COUNT.toLocaleString('en-IN') + ' points · ' + CUBES + ' cubes';
 }
 
 if (pointsStat) pointsStat.textContent = COUNT.toLocaleString('en-IN');
+
+// poke at it from the console: __obsidianScene.camera.position.x
+window.__obsidianScene = { camera, gyro, uniforms, renderer };
 
 root.dataset.scene = 'on';

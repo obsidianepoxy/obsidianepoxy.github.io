@@ -1,6 +1,6 @@
 # obsidianepoxy.github.io
 
-The portfolio landing page — a three.js wave field, a hand-written UI, and nothing else in the path.
+Where the experiments live — a three.js wave field on top of a hand-written project index.
 
 **Live:** https://obsidianepoxy.github.io/
 
@@ -30,7 +30,7 @@ There is also a konami code, and the logo likes being clicked five times.
 | Layer | Choice |
 | --- | --- |
 | Markup | `index.html` — semantic, accessible |
-| Styles | `styles.css` — custom properties, grid, no gradients |
+| Styles | `styles.css` — custom properties and grid |
 | Behaviour | `app.js` — UI, search, accent, toasts, no dependencies |
 | 3D | `scene.js` — three.js r160, vendored under `vendor/` (no CDN) |
 | Fonts | Open Sans + JetBrains Mono (Google Fonts) |

@@ -73,6 +73,8 @@
   accentIndex = savedIndex >= 0 ? savedIndex : 0;
   root.dataset.accent = ACCENTS[accentIndex].id;
   paintSwatches();
+  // tell the scene which accent we just restored (it may have booted with the default)
+  window.dispatchEvent(new CustomEvent("accentchange", { detail: { hex: ACCENTS[accentIndex].hex } }));
 
   if (swatchBox) {
     swatchBox.addEventListener("click", (e) => {

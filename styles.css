@@ -1,8 +1,8 @@
 /* =========================================================
    obsidianepoxy — projects
-   Hand-written CSS. No frameworks, no gradients.
+   Hand-written CSS.
    Accent colour lives in one variable and can be swapped
-   from the header swatches, the "c" key, or the console.
+   from the header swatches or with the "c" key.
    ========================================================= */
 
 :root {
