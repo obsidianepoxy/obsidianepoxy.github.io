@@ -1,16 +1,29 @@
 # obsidianepoxy.github.io
 
-The portfolio landing page — a 3D parallax project index built with nothing but HTML, CSS and JavaScript.
+The portfolio landing page — a three.js wave field, a hand-written UI, and nothing else in the path.
 
 **Live:** https://obsidianepoxy.github.io/
 
-## What it does
+## What's on it
 
-- **3D parallax hero** — layered squares at different depths respond to pointer, touch and scroll through a single `requestAnimationFrame` loop.
-- **Live project index** — every public repo is pulled from the GitHub REST API, normalised, and rendered as a tile with a Live link and a Code link.
-- **Search + filters** — type to filter by name, description, language or topic; language chips narrow the list further. Press `/` to focus the search, `Esc` to clear.
+- **Hero scene** — a 9,048-point wave field in three.js, with a ripple that follows the cursor across the ground plane, 14 floating wireframe cubes, camera parallax on pointer **and** device orientation, and an afterimage pass for the motion blur. Falls back to a flat dotted backdrop if WebGL is missing.
+- **Accent switch** — five colours (acid, ice, ember, ultra, rose) picked from the swatches in the header or with the `c` key. It repaints the CSS variable *and* the three.js materials, and it's remembered in `localStorage`.
+- **Live project index** — every public repo is pulled from the GitHub REST API and rendered as a tile with a Live link and a Code link.
+- **Search + filters** — type to filter by name, description, language or topic; language chips narrow it further. `/` focuses the search, `Esc` clears it.
 - **Tilt tiles** — each project card tilts in 3D under the pointer.
-- **Respects `prefers-reduced-motion`** — all motion switches off.
+- **HUD** — a live FPS counter and the scene's own stats, bottom right.
+
+## Keyboard
+
+| Key | Does |
+| --- | --- |
+| `/` | focus the search |
+| `Esc` | clear the search |
+| `c` | next accent |
+| `g` | open GitHub |
+| `?` | the command list |
+
+There is also a konami code, and the logo likes being clicked five times.
 
 ## Stack
 
@@ -18,7 +31,8 @@ The portfolio landing page — a 3D parallax project index built with nothing bu
 | --- | --- |
 | Markup | `index.html` — semantic, accessible |
 | Styles | `styles.css` — custom properties, grid, no gradients |
-| Behaviour | `app.js` — no dependencies, no build step |
+| Behaviour | `app.js` — UI, search, accent, toasts, no dependencies |
+| 3D | `scene.js` — three.js r160, vendored under `vendor/` (no CDN) |
 | Fonts | Open Sans + JetBrains Mono (Google Fonts) |
 | Hosting | GitHub Pages, deployed from `main` |
 
@@ -29,6 +43,8 @@ python3 -m http.server 8000
 # open http://localhost:8000
 ```
 
+ES modules need http, not `file://` — the import map won't resolve otherwise.
+
 ## Deploy
 
 Push to `main`. GitHub Pages serves the repository root automatically.
@@ -36,8 +52,10 @@ Push to `main`. GitHub Pages serves the repository root automatically.
 ## Structure
 
 ```
-index.html   markup
-styles.css   design system + layout + motion
-app.js       parallax engine, GitHub loader, search, filters
-.nojekyll    tells Pages to serve files as-is
+index.html          markup + the import map for three
+styles.css          design system, layout, motion
+app.js              accent, search, filters, tilt, toasts, easter eggs
+scene.js            the three.js hero: field, cubes, blur, parallax
+vendor/             three.module.min.js + the postprocessing addons it needs
+.nojekyll           tells Pages to serve files as-is
 ```

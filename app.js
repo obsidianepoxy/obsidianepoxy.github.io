@@ -1,9 +1,8 @@
 /* =========================================================
    obsidianepoxy — projects
-   Vanilla JS. No dependencies.
-   - 3D pointer + scroll parallax on the hero scene
-   - live GitHub repo index with search and language filters
-   - per-tile 3D tilt
+   Vanilla JS. No dependencies. The 3D lives in scene.js.
+   This file handles: accent switching, search, filters,
+   tile tilt, toasts and a couple of things you weren't told about.
    ========================================================= */
 
 (() => {
@@ -11,12 +10,78 @@
 
   const GH_USER = "obsidianepoxy";
   const SITE = "https://obsidianepoxy.github.io/";
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- tiny helpers ---------- */
   const $ = (sel, root = document) => root.querySelector(sel);
   const esc = (s) =>
     String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const root = document.documentElement;
+
+  /* ---------- toasts ---------- */
+  const toastBox = $("#toasts");
+  function toast(html, ms = 3600) {
+    if (!toastBox) return;
+    const el = document.createElement("div");
+    el.className = "toast";
+    el.innerHTML = html;
+    toastBox.appendChild(el);
+    setTimeout(() => {
+      el.classList.add("out");
+      setTimeout(() => el.remove(), 320);
+    }, ms);
+  }
+
+  /* ---------- accent ---------- */
+  const ACCENTS = [
+    { id: "acid", hex: "#d4ff3f" },
+    { id: "ice", hex: "#6fe3ff" },
+    { id: "ember", hex: "#ff7a45" },
+    { id: "ultra", hex: "#b48cff" },
+    { id: "rose", hex: "#ff5f9e" },
+  ];
+
+  const swatchBox = $("#swatches");
+  let accentIndex = 0;
+
+  function paintSwatches() {
+    if (!swatchBox) return;
+    swatchBox.innerHTML = ACCENTS.map(
+      (a, i) =>
+        '<button type="button" class="swatch" style="--c:' + a.hex + '" data-accent="' + a.id +
+        '" aria-label="' + a.id + ' accent" title="' + a.id +
+        '" aria-pressed="' + (i === accentIndex) + '"></button>'
+    ).join("");
+  }
+
+  function setAccent(index, announce) {
+    accentIndex = (index + ACCENTS.length) % ACCENTS.length;
+    const a = ACCENTS[accentIndex];
+    root.dataset.accent = a.id;
+    try { localStorage.setItem("accent", a.id); } catch (e) { /* private mode, fine */ }
+    if (swatchBox) {
+      swatchBox.querySelectorAll(".swatch").forEach((b, i) =>
+        b.setAttribute("aria-pressed", String(i === accentIndex))
+      );
+    }
+    window.dispatchEvent(new CustomEvent("accentchange", { detail: { hex: a.hex } }));
+    if (announce) toast("accent: <b>" + a.id + "</b>");
+  }
+
+  // restore the last accent before anything paints
+  let savedAccent = null;
+  try { savedAccent = localStorage.getItem("accent"); } catch (e) {}
+  const savedIndex = ACCENTS.findIndex((a) => a.id === savedAccent);
+  accentIndex = savedIndex >= 0 ? savedIndex : 0;
+  root.dataset.accent = ACCENTS[accentIndex].id;
+  paintSwatches();
+
+  if (swatchBox) {
+    swatchBox.addEventListener("click", (e) => {
+      const btn = e.target.closest(".swatch");
+      if (!btn) return;
+      const idx = ACCENTS.findIndex((a) => a.id === btn.dataset.accent);
+      if (idx >= 0) setAccent(idx, true);
+    });
+  }
 
   /* ---------- clock (IST) ---------- */
   const clockEl = $("#clock");
@@ -33,67 +98,8 @@
   tickClock();
   setInterval(tickClock, 1000);
 
-  /* ---------- 3D parallax engine ---------- */
-  const layers = Array.from(document.querySelectorAll("[data-depth]"));
-  const scene = $("#heroScene");
-  const hero = $("#hero");
-
-  let tx = 0, ty = 0, cx = 0, cy = 0, scrollY = 0, heroVisible = true, rafId = 0;
-
-  const readPointer = (e) => {
-    const w = window.innerWidth || 1;
-    const h = window.innerHeight || 1;
-    tx = (e.clientX / w - 0.5) * 2;
-    ty = (e.clientY / h - 0.5) * 2;
-  };
-
-  window.addEventListener("pointermove", readPointer, { passive: true });
-  window.addEventListener(
-    "touchmove",
-    (e) => {
-      const t = e.touches && e.touches[0];
-      if (t) readPointer(t);
-    },
-    { passive: true }
-  );
-  window.addEventListener("scroll", () => { scrollY = window.scrollY || 0; }, { passive: true });
-
-  function frame() {
-    cx += (tx - cx) * 0.075;
-    cy += (ty - cy) * 0.075;
-
-    for (let i = 0; i < layers.length; i++) {
-      const el = layers[i];
-      const depth = parseFloat(el.dataset.depth) || 0;
-      const spd = parseFloat(el.dataset.scroll) || 0;
-      const x = cx * depth * 52;
-      const y = cy * depth * 52 + scrollY * spd;
-      el.style.transform = "translate3d(" + x.toFixed(2) + "px," + y.toFixed(2) + "px,0)";
-    }
-
-    if (scene) {
-      scene.style.transform =
-        "rotateX(" + (-cy * 4).toFixed(2) + "deg) rotateY(" + (cx * 5).toFixed(2) + "deg)";
-    }
-
-    rafId = requestAnimationFrame(frame);
-  }
-
-  if (!reduceMotion) {
-    if (hero && "IntersectionObserver" in window) {
-      new IntersectionObserver(
-        (entries) => {
-          heroVisible = entries[0].isIntersecting;
-          if (heroVisible && !rafId) rafId = requestAnimationFrame(frame);
-          if (!heroVisible && rafId) { cancelAnimationFrame(rafId); rafId = 0; }
-        },
-        { threshold: 0.01 }
-      ).observe(hero);
-    }
-    rafId = requestAnimationFrame(frame);
-  }
-
   /* ---------- reveal on scroll ---------- */
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const revealEls = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window && !reduceMotion) {
     const io = new IntersectionObserver(
@@ -117,6 +123,7 @@
       try {
         await navigator.clipboard.writeText(mail);
         copyBtn.textContent = "Copied";
+        toast("email copied. paste it somewhere nice.");
         setTimeout(() => { copyBtn.textContent = "Copy address"; }, 1600);
       } catch (err) {
         copyBtn.textContent = mail;
@@ -256,18 +263,6 @@
     debounceId = setTimeout(() => { state.query = searchEl.value; render(); }, 90);
   });
 
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "/" && document.activeElement !== searchEl) {
-      e.preventDefault();
-      searchEl.focus();
-    } else if (e.key === "Escape" && document.activeElement === searchEl) {
-      searchEl.value = "";
-      state.query = "";
-      render();
-      searchEl.blur();
-    }
-  });
-
   const clearBtn = $("#clearSearch");
   if (clearBtn) {
     clearBtn.addEventListener("click", () => {
@@ -313,4 +308,114 @@
   }
 
   load();
+
+  /* =========================================================
+     the quiet part — keyboard shortcuts and easter eggs
+     ========================================================= */
+
+  const HELP =
+    '<b>commands</b><br>' +
+    "c — next accent &nbsp;·&nbsp; / — search &nbsp;·&nbsp; g — GitHub<br>" +
+    "konami code — ? &nbsp;·&nbsp; click the logo five times — ?";
+
+  function showHelp() {
+    toast(HELP, 5200);
+  }
+
+  const cmdHint = $("#cmdHint");
+  if (cmdHint) cmdHint.addEventListener("click", showHelp);
+
+  // typing "help" anywhere (outside inputs) shows the command list
+  let typed = "";
+  const KONAMI = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
+  let konamiPos = 0;
+
+  window.addEventListener("keydown", (e) => {
+    const inField =
+      document.activeElement &&
+      (document.activeElement.tagName === "INPUT" || document.activeElement.tagName === "TEXTAREA");
+
+    if (e.key === "/" && !inField) {
+      e.preventDefault();
+      searchEl.focus();
+      return;
+    }
+    if (e.key === "Escape" && document.activeElement === searchEl) {
+      searchEl.value = "";
+      state.query = "";
+      render();
+      searchEl.blur();
+      return;
+    }
+
+    // konami
+    if (e.key === KONAMI[konamiPos]) {
+      konamiPos++;
+      if (konamiPos === KONAMI.length) { konamiPos = 0; overdrive(); }
+    } else {
+      konamiPos = e.key === KONAMI[0] ? 1 : 0;
+    }
+
+    if (inField) return;
+
+    if (e.key === "?") { showHelp(); return; }
+    if (e.key === "c" || e.key === "C") { setAccent(accentIndex + 1, true); return; }
+    if (e.key === "g" || e.key === "G") { window.open("https://github.com/obsidianepoxy", "_blank", "noopener"); return; }
+
+    typed = (typed + e.key).slice(-4).toLowerCase();
+    if (typed === "help") { showHelp(); typed = ""; }
+  });
+
+  /* the konami payoff: motion blur goes up, accents cycle, toast */
+  let overdriveTimer = 0;
+  function overdrive() {
+    if (overdriveTimer) return;
+    toast("overdrive. motion blur cranked, accents on shuffle.", 4200);
+    root.classList.add("overdrive");
+    window.dispatchEvent(new CustomEvent("overdrive", { detail: { on: true } }));
+    const start = accentIndex;
+    let step = 0;
+    const shuffle = setInterval(() => {
+      step++;
+      setAccent(start + step, false);
+      if (step >= 10) clearInterval(shuffle);
+    }, 420);
+    overdriveTimer = setTimeout(() => {
+      root.classList.remove("overdrive");
+      window.dispatchEvent(new CustomEvent("overdrive", { detail: { on: false } }));
+      overdriveTimer = 0;
+    }, 5200);
+  }
+
+  /* logo, five clicks */
+  const brand = $("#brand");
+  let brandClicks = 0;
+  let brandTimer = 0;
+  if (brand) {
+    brand.addEventListener("click", (e) => {
+      brandClicks++;
+      clearTimeout(brandTimer);
+      brandTimer = setTimeout(() => { brandClicks = 0; }, 1400);
+      if (brandClicks === 5) {
+        e.preventDefault();
+        brandClicks = 0;
+        toast("five clicks. nothing breaks. try the konami code, or press <b>?</b>", 4600);
+      }
+    });
+  }
+
+  /* clicking the clock does the obvious thing */
+  if (clockEl) {
+    clockEl.style.cursor = "pointer";
+    clockEl.addEventListener("click", () => toast("it is " + timeFmt.format(new Date()) + " in Kolkata. time is a construct."));
+  }
+
+  /* the console is part of the site too */
+  try {
+    console.log(
+      "%c obsidianepoxy ",
+      "background:#d4ff3f;color:#0b0b0c;font-weight:700;padding:2px 6px",
+      "\nhand-written HTML, CSS and JS. three.js for the hero field.\ntype help on the page, or press ?"
+    );
+  } catch (e) {}
 })();
