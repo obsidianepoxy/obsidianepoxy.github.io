@@ -25,7 +25,7 @@ const isSmall = window.matchMedia('(max-width: 760px)').matches;
 /* ---------- accent ---------- */
 const readAccent = () => {
   const v = getComputedStyle(root).getPropertyValue('--accent').trim();
-  return v || '#d4ff3f';
+  return v || '#ffffff';
 };
 
 /* ---------- renderer ---------- */

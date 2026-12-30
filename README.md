@@ -7,7 +7,7 @@ Where the experiments live — a three.js wave field on top of a hand-written pr
 ## What's on it
 
 - **Hero scene** — a 9,048-point wave field in three.js, with a ripple that follows the cursor across the ground plane, 14 floating wireframe cubes, camera parallax on pointer **and** device orientation, and an afterimage pass for the motion blur. Falls back to a flat dotted backdrop if WebGL is missing.
-- **Accent switch** — five colours (acid, ice, ember, ultra, rose) picked from the swatches in the header or with the `c` key. It repaints the CSS variable *and* the three.js materials, and it's remembered in `localStorage`.
+- **Accent switch** — five colours (white, ice, ember, ultra, rose — white is the default) picked from the swatches in the header or with the `c` key. It repaints the CSS variable *and* the three.js materials, and it's remembered in `localStorage`.
 - **Live project index** — every public repo is pulled from the GitHub REST API and rendered as a tile with a Live link and a Code link.
 - **Search + filters** — type to filter by name, description, language or topic; language chips narrow it further. `/` focuses the search, `Esc` clears it.
 - **Tilt tiles** — each project card tilts in 3D under the pointer.

@@ -32,7 +32,7 @@
 
   /* ---------- accent ---------- */
   const ACCENTS = [
-    { id: "acid", hex: "#d4ff3f" },
+    { id: "white", hex: "#ffffff" },
     { id: "ice", hex: "#6fe3ff" },
     { id: "ember", hex: "#ff7a45" },
     { id: "ultra", hex: "#b48cff" },
@@ -170,7 +170,7 @@
     name: repo.name,
     desc: repo.description || "No description yet.",
     url: repo.html_url,
-    live: repo.homepage || (repo.name === GH_USER + ".github.io" ? SITE : ""),
+    live: repo.homepage || (repo.has_pages ? (repo.name === GH_USER + ".github.io" ? SITE : SITE + repo.name + "/") : ""),
     lang: repo.language || "Text",
     topics: Array.isArray(repo.topics) ? repo.topics : [],
     stars: repo.stargazers_count || 0,
@@ -416,7 +416,7 @@
   try {
     console.log(
       "%c obsidianepoxy ",
-      "background:#d4ff3f;color:#0b0b0c;font-weight:700;padding:2px 6px",
+      "background:#ffffff;color:#0b0b0c;font-weight:700;padding:2px 6px",
       "\nhand-written HTML, CSS and JS. three.js for the hero field.\ntype help on the page, or press ?"
     );
   } catch (e) {}
