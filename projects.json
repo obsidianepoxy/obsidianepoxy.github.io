@@ -1,5 +1,16 @@
 [
  {
+  "name": "404",
+  "description": "A 404 page that is a small platformer: the page you wanted fell into a hole.",
+  "html_url": "https://github.com/obsidianepoxy/404",
+  "homepage": null,
+  "language": "HTML",
+  "topics": [],
+  "stargazers_count": 0,
+  "pushed_at": "2026-12-30T09:49:21Z",
+  "has_pages": true
+ },
+ {
   "name": "ansi",
   "description": "Turn an image into ANSI / Unicode art for the terminal. C++17, one vendored header.",
   "html_url": "https://github.com/obsidianepoxy/ansi",
@@ -51,7 +62,7 @@
   "language": "HTML",
   "topics": [],
   "stargazers_count": 1,
-  "pushed_at": "2026-12-30T08:58:27Z",
+  "pushed_at": "2026-12-30T18:21:02Z",
   "has_pages": true
  },
  {
@@ -75,6 +86,17 @@
   "stargazers_count": 0,
   "pushed_at": "2026-12-30T08:51:04Z",
   "has_pages": true
+ },
+ {
+  "name": "envscan",
+  "description": "Find every environment variable your code reads, write .env.example, and fail CI when one is undocumented.",
+  "html_url": "https://github.com/obsidianepoxy/envscan",
+  "homepage": null,
+  "language": "JavaScript",
+  "topics": [],
+  "stargazers_count": 0,
+  "pushed_at": "2026-12-30T12:44:49Z",
+  "has_pages": false
  },
  {
   "name": "frostepoxy",
@@ -154,6 +176,28 @@
   "has_pages": false
  },
  {
+  "name": "milos-magazine",
+  "description": "A story at nine in the morning, an adventure at nine at night. Milo the cat runs a newsstand at the top of Marrow Hill.",
+  "html_url": "https://github.com/obsidianepoxy/milos-magazine",
+  "homepage": null,
+  "language": "HTML",
+  "topics": [],
+  "stargazers_count": 0,
+  "pushed_at": "2026-12-30T18:21:00Z",
+  "has_pages": true
+ },
+ {
+  "name": "netwatch",
+  "description": "What your network is doing, right now — /proc/net/dev in C, a Tk window, and a .deb.",
+  "html_url": "https://github.com/obsidianepoxy/netwatch",
+  "homepage": null,
+  "language": "C",
+  "topics": [],
+  "stargazers_count": 0,
+  "pushed_at": "2026-12-30T13:14:03Z",
+  "has_pages": false
+ },
+ {
   "name": "obsidianepoxy",
   "description": "I make random stuff to see what happens.",
   "html_url": "https://github.com/obsidianepoxy/obsidianepoxy",
@@ -161,7 +205,7 @@
   "language": null,
   "topics": [],
   "stargazers_count": 0,
-  "pushed_at": "2026-12-30T09:05:01Z",
+  "pushed_at": "2026-12-30T10:00:31Z",
   "has_pages": false
  },
  {
@@ -172,7 +216,7 @@
   "language": "JavaScript",
   "topics": [],
   "stargazers_count": 1,
-  "pushed_at": "2026-12-30T09:01:55Z",
+  "pushed_at": "2026-12-30T18:20:58Z",
   "has_pages": true
  },
  {
@@ -198,6 +242,17 @@
   "has_pages": false
  },
  {
+  "name": "plank-lang",
+  "description": "A small language that reads like a sentence. Written in Go, compiled to bytecode, runs in the browser through WebAssembly.",
+  "html_url": "https://github.com/obsidianepoxy/plank-lang",
+  "homepage": null,
+  "language": "Go",
+  "topics": [],
+  "stargazers_count": 0,
+  "pushed_at": "2026-12-30T10:52:09Z",
+  "has_pages": true
+ },
+ {
   "name": "ports",
   "description": "What is listening on this machine, read straight from /proc. One C file, no dependencies.",
   "html_url": "https://github.com/obsidianepoxy/ports",
@@ -206,6 +261,17 @@
   "topics": [],
   "stargazers_count": 0,
   "pushed_at": "2026-12-29T18:28:50Z",
+  "has_pages": false
+ },
+ {
+  "name": "prefixfit",
+  "description": "Order prompt segments so the model's prompt cache actually hits.",
+  "html_url": "https://github.com/obsidianepoxy/prefixfit",
+  "homepage": null,
+  "language": "Python",
+  "topics": [],
+  "stargazers_count": 0,
+  "pushed_at": "2026-12-30T12:44:51Z",
   "has_pages": false
  },
  {
@@ -272,6 +338,17 @@
   "topics": [],
   "stargazers_count": 0,
   "pushed_at": "2026-12-30T05:55:57Z",
+  "has_pages": false
+ },
+ {
+  "name": "twoed",
+  "description": "One tiny terminal text editor, written twice: Dart and Tcl.",
+  "html_url": "https://github.com/obsidianepoxy/twoed",
+  "homepage": null,
+  "language": "Tcl",
+  "topics": [],
+  "stargazers_count": 0,
+  "pushed_at": "2026-12-30T09:52:42Z",
   "has_pages": false
  },
  {
