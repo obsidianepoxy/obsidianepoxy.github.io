@@ -336,7 +336,7 @@ section { padding: clamp(64px, 9vw, 128px) var(--pad); }
 #grid {
   max-height: min(70vh, 720px);
   overflow-y: auto;
-  overscroll-behavior: contain;
+  overscroll-behavior: auto;
   padding-right: 4px;
   scrollbar-width: thin;
   scrollbar-color: var(--line-2) transparent;
