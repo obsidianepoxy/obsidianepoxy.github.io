@@ -331,6 +331,20 @@ section { padding: clamp(64px, 9vw, 128px) var(--pad); }
 }
 .grid-4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); }
 .grid-3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+
+/* the list scrolls inside a fixed box, so the page stays short */
+#grid {
+  max-height: min(70vh, 720px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-2) transparent;
+}
+#grid:focus-visible { outline: 1px solid var(--accent); outline-offset: 6px; }
+#grid::-webkit-scrollbar { width: 6px; }
+#grid::-webkit-scrollbar-thumb { background: var(--line-2); border-radius: 3px; }
+#grid::-webkit-scrollbar-track { background: transparent; }
 .stack-grid { margin-top: 1px; }
 
 .tile {
