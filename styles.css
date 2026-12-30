@@ -496,3 +496,17 @@ section { padding: clamp(64px, 9vw, 128px) var(--pad); }
   .reveal { opacity: 1; transform: none; }
   .ticker-track { animation: none; }
 }
+
+/* the avatar, small, at the bottom */
+.footer-avatar {
+  display: inline-flex;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid var(--line-2);
+  flex: 0 0 auto;
+  transition: border-color 140ms var(--ease), transform 140ms var(--ease);
+}
+.footer-avatar img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.footer-avatar:hover { border-color: var(--accent); transform: translateY(-1px); }
