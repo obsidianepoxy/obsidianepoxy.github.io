@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="176" height="62" viewBox="0 0 176 62" role="img" aria-label="obsidian epoxy">
+  <rect width="176" height="62" fill="#0b0b0c"/>
+  <rect x="1" y="1" width="174" height="60" fill="none" stroke="#3a3a42" stroke-width="2"/>
+  <polygon points="18,46 30,18 48,14 58,34 44,48" fill="#15151a"/>
+  <polygon points="30,18 48,14 44,30 32,30" fill="#2a2a33"/>
+  <polygon points="44,30 58,34 44,48" fill="#3a3a48"/>
+  <polygon points="32,30 44,30 44,48 34,40" fill="#1e1e26"/>
+  <polygon points="30,18 32,30 22,28" fill="#3c3c50" opacity=".9"/>
+  <polygon points="26,22 30,18 32,26" fill="#d9d7f0" opacity=".55"/>
+  <text x="68" y="27" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" font-weight="700" fill="#f2f1ec" letter-spacing="1">OBSIDIAN</text>
+  <text x="68" y="45" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" font-weight="700" fill="#8b8b96" letter-spacing="1">EPOXY</text>
+</svg>
