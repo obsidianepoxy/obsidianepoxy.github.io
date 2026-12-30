@@ -46,39 +46,24 @@
       <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>Open to work <span class="sep">/</span> <span id="clock" class="mono">--:-- IST</span></p>
 
       <h1 class="hero-title" id="hero-title">
-        <span class="line"><span>I build <em>fast</em> things</span></span>
-        <span class="line"><span>for the open web</span></span>
-        <span class="line"><span>and ship them <em>today</em>.</span></span>
+        <span class="line"><span>I make <em>small</em> things</span></span>
+        <span class="line"><span>for the web, and</span></span>
+        <span class="line"><span>they live here.</span></span>
       </h1>
 
-      <p class="hero-sub">I make experimental apps and creative things for the web &mdash; small tools, odd experiments, whatever I feel like trying next. Everything below is live on GitHub.</p>
+      <p class="hero-sub">Tools and toys for the browser. Some are useful, most are just fun to build. Everything below is a real link.</p>
 
       <div class="hero-actions">
         <a class="btn btn-solid" href="#work">View the work</a>
         <a class="btn btn-ghost" href="https://github.com/obsidianepoxy" target="_blank" rel="noopener">github.com/obsidianepoxy <span aria-hidden="true">&#8599;</span></a>
       </div>
 
-      <p class="hero-meta mono" id="sceneMeta">booting the scene&hellip;</p>
     </div>
 
-    <div class="hero-hud mono" aria-hidden="true">
-      <span id="fps">-- FPS</span>
-      <span class="hud-sep">/</span>
-      <span>THREE.JS r160</span>
-      <span class="hud-sep">/</span>
-      <span id="tiltState">POINTER</span>
-    </div>
 
     <div class="scroll-cue" aria-hidden="true"><span class="scroll-line"></span><span class="mono">SCROLL</span></div>
   </section>
 
-  <!-- ============ TICKER ============ -->
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-track">
-      <span>EXPERIMENTS</span><i>&#10022;</i><span>APPS</span><i>&#10022;</i><span>CREATIVE CODE</span><i>&#10022;</i><span>SMALL TOOLS</span><i>&#10022;</i><span>OPEN SOURCE</span><i>&#10022;</i><span>BUILT FOR FUN</span><i>&#10022;</i><span>SHIPPED ON GITHUB</span><i>&#10022;</i>
-      <span>EXPERIMENTS</span><i>&#10022;</i><span>APPS</span><i>&#10022;</i><span>CREATIVE CODE</span><i>&#10022;</i><span>SMALL TOOLS</span><i>&#10022;</i><span>OPEN SOURCE</span><i>&#10022;</i><span>BUILT FOR FUN</span><i>&#10022;</i><span>SHIPPED ON GITHUB</span><i>&#10022;</i>
-    </div>
-  </div>
 
   <!-- ============ WORK ============ -->
   <section class="work" id="work" aria-labelledby="work-title">
@@ -87,7 +72,7 @@
         <p class="section-num mono">01</p>
         <h2 class="section-title" id="work-title">Selected work</h2>
       </div>
-      <p class="section-note">Every public repository, pulled live from the GitHub API. Search it.</p>
+      <p class="section-note">All my public repositories, straight from GitHub. Search it.</p>
     </div>
 
     <div class="controls reveal">
@@ -100,7 +85,10 @@
       <div class="chips" id="chips" role="group" aria-label="Filter by language"></div>
     </div>
 
-    <p class="count mono" id="count" aria-live="polite">Loading projects&hellip;</p>
+    <div class="work-bar">
+      <p class="count mono" id="count" aria-live="polite">Loading projects&hellip;</p>
+      <button class="refresh mono" id="refreshBtn" type="button" aria-label="Reload the project list from GitHub">refresh</button>
+    </div>
 
     <div class="grid" id="grid"></div>
 
@@ -117,7 +105,7 @@
         <p class="section-num mono">02</p>
         <h2 class="section-title" id="make-title">What I make</h2>
       </div>
-      <p class="section-note">Experiments, apps and creative things. All of it lives on GitHub.</p>
+      <p class="section-note">Experiments, apps and tools. All of it is on GitHub.</p>
     </div>
 
     <div class="grid grid-3">
@@ -138,17 +126,17 @@
     <div class="grid grid-3 stack-grid">
       <article class="tile reveal">
         <h3 class="tile-title">Experiments</h3>
-        <p class="tile-desc">Things built to see what happens &mdash; particle fields, odd little pages, a 3D hero that reacts to your hand. If it is fun to make, it gets shipped.</p>
+        <p class="tile-desc">Things built to see what happens. Particle fields, odd little pages, a 3D thing that follows your pointer.</p>
         <ul class="tags"><li>Play</li><li>Shaders</li><li>Motion</li></ul>
       </article>
       <article class="tile reveal">
         <h3 class="tile-title">Apps</h3>
-        <p class="tile-desc">Small, fast apps that open instantly and stay out of the way. No accounts, no trackers, no sign-up wall &mdash; just the thing you came for.</p>
+        <p class="tile-desc">Small apps that open and work. No sign-up, no account.</p>
         <ul class="tags"><li>Fast</li><li>Offline</li><li>Quiet</li></ul>
       </article>
       <article class="tile reveal">
         <h3 class="tile-title">Tools</h3>
-        <p class="tile-desc">Pieces made to be picked up and changed: starter projects, scripts, the bits I keep reusing in my own work.</p>
+        <p class="tile-desc">Pieces made to be picked up and changed: starter projects, scripts, the bits I keep reusing.</p>
         <ul class="tags"><li>Open source</li><li>Starters</li></ul>
       </article>
     </div>
@@ -158,11 +146,10 @@
   <section class="contact" id="contact" aria-labelledby="contact-title">
     <div class="contact-inner reveal">
       <p class="section-num mono">03</p>
-      <h2 class="contact-title" id="contact-title">Let&rsquo;s build<br />something small<br />and fast.</h2>
+      <h2 class="contact-title" id="contact-title">Say hi<br />on GitHub.</h2>
       <div class="contact-actions">
-        <a class="btn btn-solid" href="mailto:burnerddrr@gmail.com">burnerddrr@gmail.com</a>
-        <button class="btn btn-ghost" type="button" id="copyEmail">Copy address</button>
-        <a class="btn btn-ghost" href="https://github.com/obsidianepoxy" target="_blank" rel="noopener">GitHub <span aria-hidden="true">&#8599;</span></a>
+        <a class="btn btn-solid" href="https://github.com/obsidianepoxy" target="_blank" rel="noopener">github.com/obsidianepoxy <span aria-hidden="true">&#8599;</span></a>
+        <a class="btn btn-ghost" href="https://github.com/obsidianepoxy/obsidianepoxy" target="_blank" rel="noopener">who is obsidianepoxy <span aria-hidden="true">&#8599;</span></a>
       </div>
     </div>
   </section>
@@ -183,8 +170,6 @@
 <!-- toasts -->
 <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
 
-<!-- a tiny command hint, bottom-left -->
-<button class="cmd-hint mono" id="cmdHint" type="button" aria-label="Show keyboard commands">press <b>?</b> for commands</button>
 
 <script type="importmap">
 {

@@ -285,31 +285,68 @@
     if (starEl) starEl.textContent = String(repos.reduce((n, p) => n + p.stars, 0));
   }
 
-  /* ---------- load from the GitHub API ---------- */
-  async function load() {
-    let repos = null;
-    try {
-      const res = await fetch(
-        "https://api.github.com/users/" + GH_USER + "/repos?per_page=100&sort=pushed",
-        { headers: { Accept: "application/vnd.github+json" } }
-      );
-      if (res.ok) {
-        const data = await res.json();
-        repos = data.filter((r) => !r.fork).map(normalize);
-      }
-    } catch (err) {
-      repos = null;
-    }
+  /* ---------- the list: snapshot first, then live from GitHub ---------- */
 
-    if (!repos || repos.length === 0) repos = FALLBACK.map(normalize);
-
+  function show(repos) {
     all = repos;
     buildChips();
     render();
     setStats(all);
   }
 
-  load();
+  // projects.json is a committed snapshot, so the page draws something on the first frame
+  async function fromSnapshot() {
+    try {
+      const res = await fetch("projects.json", { cache: "no-store" });
+      if (!res.ok) return null;
+      const data = await res.json();
+      return Array.isArray(data) && data.length ? data.map(normalize) : null;
+    } catch (err) {
+      return null;
+    }
+  }
+
+  // the API answers with the truth; when it is rate limited or offline, nothing changes
+  async function fromAPI() {
+    try {
+      const res = await fetch(
+        "https://api.github.com/users/" + GH_USER + "/repos?per_page=100&sort=pushed",
+        { headers: { Accept: "application/vnd.github+json" } }
+      );
+      if (!res.ok) return null;
+      const data = await res.json();
+      const repos = data.filter((r) => !r.fork).map(normalize);
+      return repos.length ? repos : null;
+    } catch (err) {
+      return null;
+    }
+  }
+
+  async function boot() {
+    const snap = await fromSnapshot();
+    if (snap) show(snap);
+
+    const live = await fromAPI();
+    if (live) show(live);
+    else if (!snap) show(FALLBACK.map(normalize));
+  }
+
+  const refreshBtn = $("#refreshBtn");
+  if (refreshBtn) {
+    refreshBtn.addEventListener("click", async () => {
+      refreshBtn.disabled = true;
+      const live = await fromAPI();
+      refreshBtn.disabled = false;
+      if (live) {
+        show(live);
+        toast("reloaded from GitHub");
+      } else {
+        toast("GitHub did not answer — showing the last list");
+      }
+    });
+  }
+
+  boot();
 
   /* =========================================================
      the quiet part — keyboard shortcuts and easter eggs
