@@ -305,6 +305,7 @@ section { padding: clamp(64px, 9vw, 128px) var(--pad); }
   transition: color 0.2s, border-color 0.2s, background 0.2s;
 }
 .chip:hover { color: var(--ink); border-color: var(--ink); }
+.chip .chip-n { font-size: 11px; opacity: .7; margin-left: 2px; }
 .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 700; }
 
 .work-bar {

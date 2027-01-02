@@ -163,7 +163,7 @@
   const chipsEl = $("#chips");
   const searchEl = $("#search");
 
-  const state = { query: "", lang: "All" };
+  const state = { query: "", lang: "All", liveOnly: false };
   let all = [];
 
   const normalize = (repo) => ({
@@ -221,6 +221,7 @@
   function render() {
     const q = state.query.trim().toLowerCase();
     const shown = all.filter((p) => {
+      if (state.liveOnly && !p.live) return false;
       if (state.lang !== "All" && p.lang !== state.lang) return false;
       if (!q) return true;
       const hay = (p.name + " " + p.desc + " " + p.lang + " " + p.topics.join(" ")).toLowerCase();
@@ -239,21 +240,32 @@
 
   function buildChips() {
     const langs = Array.from(new Set(all.map((p) => p.lang))).sort();
+    const liveCount = all.filter((p) => p.live).length;
     const options = ["All"].concat(langs);
-    chipsEl.innerHTML = options
-      .map(
-        (l) =>
-          '<button type="button" class="chip" aria-pressed="' + (l === state.lang) + '" data-lang="' +
-          esc(l) + '">' + esc(l) + "</button>"
-      )
-      .join("");
+    chipsEl.innerHTML =
+      '<button type="button" class="chip" aria-pressed="' + (state.lang === "All") + '" data-lang="All">All</button>' +
+      '<button type="button" class="chip" aria-pressed="' + state.liveOnly + '" data-live="1" title="Only the projects with something to open">Live <span class="chip-n">' +
+      liveCount + "</span></button>" +
+      options.slice(1)
+        .map(
+          (l) =>
+            '<button type="button" class="chip" aria-pressed="' + (l === state.lang) + '" data-lang="' +
+            esc(l) + '">' + esc(l) + "</button>"
+        )
+        .join("");
   }
 
   chipsEl.addEventListener("click", (e) => {
     const btn = e.target.closest(".chip");
     if (!btn) return;
+    if (btn.dataset.live) {
+      state.liveOnly = !state.liveOnly;
+      btn.setAttribute("aria-pressed", String(state.liveOnly));
+      render();
+      return;
+    }
     state.lang = btn.dataset.lang;
-    chipsEl.querySelectorAll(".chip").forEach((c) =>
+    chipsEl.querySelectorAll(".chip[data-lang]").forEach((c) =>
       c.setAttribute("aria-pressed", String(c.dataset.lang === state.lang))
     );
     render();
