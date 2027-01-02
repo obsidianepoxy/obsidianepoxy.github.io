@@ -272,10 +272,25 @@
   });
 
   let debounceId = 0;
+  const searchClear = $("#searchClear");
+  function syncSearchClear() {
+    if (searchClear) searchClear.hidden = searchEl.value.length === 0;
+  }
   searchEl.addEventListener("input", () => {
+    syncSearchClear();
     clearTimeout(debounceId);
     debounceId = setTimeout(() => { state.query = searchEl.value; render(); }, 90);
   });
+  if (searchClear) {
+    searchClear.addEventListener("click", () => {
+      searchEl.value = "";
+      state.query = "";
+      syncSearchClear();
+      render();
+      searchEl.focus();
+    });
+  }
+  syncSearchClear();
 
   const clearBtn = $("#clearSearch");
   if (clearBtn) {
@@ -283,6 +298,8 @@
       searchEl.value = "";
       state.query = "";
       state.lang = "All";
+      state.liveOnly = false;
+      syncSearchClear();
       buildChips();
       render();
       searchEl.focus();
